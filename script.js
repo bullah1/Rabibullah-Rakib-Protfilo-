@@ -637,7 +637,7 @@
   /* GSAP + Lenis smooth scroll (progressive enhancement, CDN) */
   if (!reduced && window.Lenis) {
     try {
-      var lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      var lenis = new Lenis({ duration: 0.9, smoothWheel: false });
       (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
       document.querySelectorAll("a[href^='#']").forEach(function (a) {
         a.addEventListener("click", function (e) {
