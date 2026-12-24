@@ -737,3 +737,15 @@ label{font-weight:700;font-size:.9rem}
 #about .stat-card{padding:1.6rem}
 #about .stat-card strong{font-size:2.6rem;color:#ff7a1a}
 @media(max-width:820px){#about .about-grid{grid-template-columns:1fr}}
+
+/* Services premium UI (screenshot style) */
+#services{background:radial-gradient(900px 500px at 85% 0%,rgba(242,66,10,.12),transparent 60%),#0b0b0b;color:#f5f1e8}
+#services .section-title{font-size:clamp(2.8rem,6.5vw,5.4rem);text-transform:uppercase;color:#fff}
+#services .cards{gap:1.1rem;margin-top:2rem}
+#services .card{background:#141414;border:1px solid #2a2a2a;border-radius:22px;padding:1.7rem;min-height:230px;display:flex;flex-direction:column;transition:.35s}
+#services .card:hover{transform:translateY(-6px);border-color:rgba(242,66,10,.7);box-shadow:0 24px 50px rgba(242,66,10,.16)}
+#services .card-num{color:#f2420a;font-weight:900;font-size:1.15rem}
+#services .card-arrow{float:right;color:#9a958c;font-size:1.2rem}
+#services .card h3{color:#fff;font-size:1.35rem;margin:auto 0 .5rem;padding-top:2.2rem}
+#services .card p{color:#b8b2a6;line-height:1.65}
+#services .card:nth-child(4){border-color:#f2420a;background:radial-gradient(420px 260px at 80% 100%,rgba(242,66,10,.28),transparent 65%),#17110d;box-shadow:0 0 0 1px rgba(242,66,10,.35),0 24px 60px rgba(242,66,10,.18)}
