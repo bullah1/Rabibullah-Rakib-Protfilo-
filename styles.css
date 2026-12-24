@@ -721,3 +721,23 @@ section,.section{padding-block:clamp(3.5rem,7vw,5.5rem)}
 :root[data-theme="dark"] .hero .blob{opacity:.18}
 :root[data-theme="dark"] .visit-btn-dark{background:var(--accent);color:#fff}
 :root[data-theme="dark"] .btn-dark{background:var(--accent);color:#fff}
+
+/* Tidy layout: calm hero, compact timeline, even spacing, unobtrusive floating buttons */
+.hero{min-height:0;padding:8rem 0 4rem}
+.hero-visual::before,.hero-visual::after{display:none}
+.hero-visual .photo-card{animation:none}
+.hero .scroll-hint{display:none}
+section.section{padding-block:clamp(3rem,7vw,5.5rem)}
+.timeline .job{padding-block:.85rem}
+.timeline .job h3{font-size:1.08rem;margin:0}
+.timeline .job p{margin:.15rem 0 0;font-size:.95rem}
+.ai-fab,.a11y-fab,.to-top{transition:opacity .3s,transform .3s}
+.fabs-away .ai-fab,.fabs-away .a11y-fab,.fabs-away .to-top{opacity:0;pointer-events:none}
+.fabs-away .ai-fab:focus-visible,.fabs-away .a11y-fab:focus-visible,.fabs-away .to-top:focus-visible{opacity:1}
+@media(max-width:720px){
+ .hero{padding:6.5rem 0 2.5rem}
+ section.section{padding-block:3rem}
+ .timeline .job time{font-size:.8rem}
+ .footer{padding-bottom:5rem}
+}
+@media(max-width:720px){.at-top .ai-fab,.at-top .a11y-fab{opacity:0;pointer-events:none}}

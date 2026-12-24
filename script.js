@@ -77,6 +77,16 @@
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  /* Hide floating buttons while scrolling down, so they do not cover content */
+  var lastY = window.scrollY;
+  document.body.classList.toggle("at-top", lastY < 200);
+  window.addEventListener("scroll", function () { document.body.classList.toggle("at-top", window.scrollY < 200); }, { passive: true });
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    document.body.classList.toggle("fabs-away", y > lastY && y > 300);
+    lastY = y;
+  }, { passive: true });
   onScroll();
   toTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
