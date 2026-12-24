@@ -13,7 +13,7 @@ Animated personal portfolio website covering business development, Meta Ads, Sho
 - `script.js` — scroll reveal, counters, rotating roles, mobile menu, contact form, particle canvas, theme toggle, work filter, FAQ accordion, live Dhaka clock, copy/share, and PWA install
 - `manifest.webmanifest` + `sw.js` + `icon.svg` — installable PWA with offline support
 - `tools/seo_audit.py` — Python SEO audit tool (`python3 tools/seo_audit.py`)
-- Portrait photo is embedded in `index.html`, so the site works as-is on GitHub Pages.
+- Images are in `images/`, so the site works as-is on GitHub Pages.
 
 ## Run / publish
 

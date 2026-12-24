@@ -699,3 +699,25 @@ section,.section{position:relative;overflow:clip}
 @media(max-width:640px){.cards,.steps,.stat-cards,.edu-grid{grid-template-columns:1fr}}
 
 section,.section{padding-block:clamp(3.5rem,7vw,5.5rem)}
+
+/* Fixes: thumbnail sizing and dark-mode contrast */
+.g-thumb img{height:auto}
+.project-modal .work-card .g-thumbs{display:grid;align-items:start;gap:.4rem}
+:root[data-theme="dark"] body{background:var(--bg)}
+:root[data-theme="dark"] .hero{background:radial-gradient(900px 520px at 85% 10%,rgba(242,66,10,.18),transparent 60%),var(--bg)}
+:root[data-theme="dark"] .eyebrow{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .featured{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .featured p{color:var(--muted)}
+:root[data-theme="dark"] .work-card,:root[data-theme="dark"] .faq-item{background:var(--surface);border-color:var(--line)}
+:root[data-theme="dark"] .project-modal .work-card{background:transparent}
+:root[data-theme="dark"] .work-card .work-shot,:root[data-theme="dark"] .work-card .gallery .g-main{background:#14100d}
+:root[data-theme="dark"] .ai-fab{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .ai-fab:hover{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .g-nav{background:#111;color:#fff}
+.work-card::after{display:none}
+.section-dark .eyebrow{background:rgba(255,255,255,.08);color:#f4f1ea}
+:root[data-theme="dark"] .header{background:rgba(20,18,15,.92)}
+:root[data-theme="dark"] .hero{background:radial-gradient(900px 520px at 85% 10%,rgba(242,66,10,.10),transparent 60%),var(--bg)}
+:root[data-theme="dark"] .hero .blob{opacity:.18}
+:root[data-theme="dark"] .visit-btn-dark{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn-dark{background:var(--accent);color:#fff}

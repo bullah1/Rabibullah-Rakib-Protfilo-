@@ -47,7 +47,7 @@
   } else { counters.forEach(animateCounter); }
 
   /* Rotating role text */
-  var roles = ["Business Developer", "Meta Ads Expert", "Shopify Developer", "E-commerce Growth Partner"];
+  var roles = ["Web Developer", "Business Developer", "Meta Ads Expert", "Shopify Developer", "E-commerce Growth Partner"];
   var rotator = document.getElementById("roleRotator"), ri = 0;
   if (rotator && !reduced) {
     setInterval(function () {
@@ -438,14 +438,14 @@
     if (has("service", "ki ki", "offer", "kaj")) return "Rakib offers: <b>Business Development, Meta Ads, Shopify Development, E-commerce Growth & SEO, Product Sourcing</b> and <b>Order & Billing</b> operations. <a href='#services'>See services ↓</a>";
     if (has("shopify", "store", "dokane", "website")) return "Yes — Rakib builds and customizes Shopify stores: product pages, collections and storefront sections. Featured work: <a href='https://petcarevet.com.bd/' target='_blank' rel='noopener'>Pet Care Vet ↗</a>. Tell him about your store in the <a href='#contact'>contact form ↓</a>";
     if (has("ads", "facebook", "instagram", "meta", "campaign", "boost")) return "Rakib is a <b>Meta Ads Expert</b> — Facebook & Instagram campaigns for reach, engagement, messages and sales. Share your goal (sales or messages) via <a href='#contact'>contact ↓</a> and he will plan the campaign.";
-    if (has("experience", "years", "oviggota", "company", "job")) return "Rakib has <b>6.8 years</b> of experience across <b>9 companies</b> — sales, product sourcing, pharmacy and e-commerce operations. Currently Manager at Unical Corporation, Faridpur. <a href='#experience'>Full experience ↓</a>";
+    if (has("experience", "years", "oviggota", "company", "job")) return "Rakib currently works at <b>Orbit ICT</b> as Web Developer & Database Expert. He has <b>6.8 years</b> of experience across <b>9 companies</b> — sales, product sourcing, pharmacy and e-commerce operations. <a href='#experience'>Full experience ↓</a>";
     if (has("work", "portfolio", "project", "pet care")) return "Featured projects: <b>Pet Care Vet</b> (Shopify · SEO · product setup) — <a href='https://petcarevet.com.bd/' target='_blank' rel='noopener'>petcarevet.com.bd ↗</a>  <b>Dibedex</b> (website, Meta Ads & business development) — <a href='https://dibedex.com/' target='_blank' rel='noopener'>dibedex.com ↗</a> , <b>CamCornerBD</b> (Shopify drone & camera gear store) — <a href='https://www.camcornerbd.com/' target='_blank' rel='noopener'>camcornerbd.com ↗</a> , <b>Drone Accessories BD</b> (Shopify DJI accessories & spare parts) — <a href='https://droneaccessoriesbd.com/' target='_blank' rel='noopener'>droneaccessoriesbd.com ↗</a> <b>Biyebazar</b> (React PWA wedding store) and the <b>Pet Care Vet POS</b> (full web POS & business dashboard, shown with demo data) — <a href='https://www.biyebazar.com.bd/' target='_blank' rel='noopener'>biyebazar.com.bd ↗</a>. More in the <a href='#work'>Work section ↓</a>";
     if (has("contact", "email", "phone", "jogajog", "facebook page")) return "Email: <a href='mailto:rabibullah01@gmail.com'>rabibullah01@gmail.com</a><br>Facebook: <a href='https://www.facebook.com/rabibullahrakib.1' target='_blank' rel='noopener'>rabibullahrakib.1 ↗</a><br>Or use the <a href='#contact'>contact form ↓</a>";
     if (has("price", "cost", "dam", "koto", "charge", "budget")) return "Price depends on your store, products and goal — Rakib does not quote blind. Use the <b>Project planner</b> in the <a href='#contact'>contact section ↓</a> to generate a brief, and he will reply with a clear plan.";
     if (has("python", "code", "programming")) return "This site even runs <b>real Python in your browser</b> — try the <a href='#python'>Python Lab ↓</a> (ROI calculator, sales summary, growth forecast).";
     if (has("seo", "google", "search")) return "SEO work includes search-focused collection titles and descriptions for Bangladesh customers, plus product presentation that turns visits into orders. <a href='#services'>Services ↓</a>";
     if (has("hello", "hi", "assalamu", "hey", "salam")) return "Hello! 👋 I am Rakib AI. Ask me about <b>services, Shopify, Meta Ads, experience</b> or <b>contact</b> — English or Banglish, both fine.";
-    if (has("location", "where", "kothay", "dhaka", "faridpur")) return "Rakib is based in <b>Bangladesh</b> (Dhaka / Faridpur) and works with online businesses remotely.";
+    if (has("location", "where", "kothay", "dhaka", "faridpur")) return "Rakib is based in <b>Bangladesh</b> (Faridpur) and works with online businesses remotely.";
     if (has("start", "hire", "kaj korbo", "begin")) return "Great — start with the <b>Project planner</b> or contact form in the <a href='#contact'>contact section ↓</a>. Process: Discover → Build → Promote → Grow.";
     return "Good question. I can answer about <b>services, Shopify, Meta Ads, work, experience, price</b> and <b>contact</b>. For anything else, email <a href='mailto:rabibullah01@gmail.com'>rabibullah01@gmail.com</a>.";
   }
@@ -748,8 +748,10 @@
       }, 160);
       thumbs.forEach(function (t, j) { t.classList.toggle("active", j === idx); });
     }
-    gal.querySelector(".g-prev").addEventListener("click", function () { show(idx - 1); });
-    gal.querySelector(".g-next").addEventListener("click", function () { show(idx + 1); });
+    if (!thumbs.length) return;
+    var prevBtn = gal.querySelector(".g-prev"), nextBtn = gal.querySelector(".g-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(idx + 1); });
     thumbs.forEach(function (t, j) { t.addEventListener("click", function () { show(j); }); });
     var startX = null;
     gal.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
@@ -803,12 +805,22 @@
       var clone=card.cloneNode(true);clone.classList.remove('reveal');
       body.innerHTML='';body.appendChild(clone);
       var main=clone.querySelector('.g-main'),cap=clone.querySelector('.g-cap');
-      clone.querySelectorAll('.g-thumb').forEach(function(th){
-        th.addEventListener('click',function(){
-          var img=th.querySelector('img');if(main&&img)main.src=img.src;
-          if(cap&&th.dataset.cap)cap.textContent=th.dataset.cap;
-        });
-      });
+      var thumbs=Array.prototype.slice.call(clone.querySelectorAll('.g-thumb')),idx=0;
+      thumbs.forEach(function(th,j){if(th.classList.contains('active'))idx=j;});
+      function show(i){
+        if(!thumbs.length||!main)return;
+        idx=(i+thumbs.length)%thumbs.length;
+        main.src=thumbs[idx].querySelector('img').getAttribute('src');
+        if(cap){
+          var label=thumbs[idx].dataset.label||(thumbs[idx].getAttribute('aria-label')||'').replace(/^Show | screen$/g,'');
+          cap.textContent=label+(cap.textContent.indexOf('Demo data')>-1?' · Demo data':'')+' · '+(idx+1)+'/'+thumbs.length;
+        }
+        thumbs.forEach(function(t,j){t.classList.toggle('active',j===idx);});
+      }
+      thumbs.forEach(function(th,j){th.addEventListener('click',function(){show(j);});});
+      var prev=clone.querySelector('.g-prev'),next=clone.querySelector('.g-next');
+      if(prev)prev.addEventListener('click',function(){show(idx-1);});
+      if(next)next.addEventListener('click',function(){show(idx+1);});
       modal.classList.add('open');document.body.style.overflow='hidden';
       modal.scrollTop=0;
     });
