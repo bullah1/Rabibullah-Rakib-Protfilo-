@@ -683,3 +683,19 @@ footer{background:#111;color:#f5ead9}
 
 /* No preloader — instant premium first paint */
 .preloader,#preloader{display:none!important}
+
+/* Layout & section structure fix v3 */
+.js .reveal{opacity:1!important;transform:none!important}
+section,.section{position:relative;overflow:clip}
+.section>.wrap,.hero>.wrap{width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.timeline{max-width:860px}
+.section-title{margin:.6rem 0 2.2rem}
+.eyebrow{margin-bottom:.4rem}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.cards,.steps,.stat-cards,.edu-grid{grid-template-columns:1fr}}
+
+section,.section{padding-block:clamp(3.5rem,7vw,5.5rem)}
