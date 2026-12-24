@@ -589,3 +589,8 @@ input,select,textarea{font-size:16px}
 .gallery .g-main{aspect-ratio:16/10;object-fit:contain;object-position:center;background:#14100d}
 .g-thumb img{object-fit:contain;object-position:center;background:#14100d}
 .work-card .work-shot{object-fit:contain;background:#14100d}
+
+/* Gallery banner: natural responsive size, no letterbox bars */
+.gallery .g-main{aspect-ratio:auto;height:auto;width:100%;object-fit:contain;background:transparent}
+.work-card .work-shot{aspect-ratio:auto;height:auto;background:transparent}
+.g-cap{bottom:64px}
