@@ -459,3 +459,5 @@ html.no-motion{scroll-behavior:auto}
 .py-output.error{color:#ff9d85}
 
 a.work-card{display:block}
+
+.featured-shot{width:100%;height:auto;display:block}
