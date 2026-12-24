@@ -784,3 +784,33 @@
   });
 
 })();
+
+/* Compact cards: click opens project details modal */
+(function(){
+  var modal=document.createElement('div');modal.className='project-modal';
+  modal.innerHTML='<div class="project-modal-box"><button class="modal-close" aria-label="Close">×</button><div class="modal-body"></div></div>';
+  document.body.appendChild(modal);
+  var body=modal.querySelector('.modal-body');
+  function close(){modal.classList.remove('open');document.body.style.overflow='';}
+  modal.querySelector('.modal-close').addEventListener('click',close);
+  modal.addEventListener('click',function(e){if(e.target===modal)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  document.querySelectorAll('.work-card').forEach(function(card){
+    var btn=document.createElement('button');btn.className='details-btn';btn.textContent='View Details →';
+    card.appendChild(btn);
+    card.addEventListener('click',function(e){
+      if(e.target.closest('a'))return;
+      var clone=card.cloneNode(true);clone.classList.remove('reveal');
+      body.innerHTML='';body.appendChild(clone);
+      var main=clone.querySelector('.g-main'),cap=clone.querySelector('.g-cap');
+      clone.querySelectorAll('.g-thumb').forEach(function(th){
+        th.addEventListener('click',function(){
+          var img=th.querySelector('img');if(main&&img)main.src=img.src;
+          if(cap&&th.dataset.cap)cap.textContent=th.dataset.cap;
+        });
+      });
+      modal.classList.add('open');document.body.style.overflow='hidden';
+      modal.scrollTop=0;
+    });
+  });
+})();
