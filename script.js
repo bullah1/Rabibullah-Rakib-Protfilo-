@@ -716,4 +716,15 @@
     });
   }
 
+
+  /* Click a project card -> open its website (new tab, with fallback) */
+  document.querySelectorAll("a[data-visit]").forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+      var url = card.dataset.visit;
+      var win = window.open(url, "_blank", "noopener");
+      if (!win) window.location.href = url;
+    });
+  });
+
 })();

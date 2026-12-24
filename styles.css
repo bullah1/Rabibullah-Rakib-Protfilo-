@@ -464,3 +464,14 @@ a.work-card{display:block}
 
 .work-shot{width:100%;height:auto;display:block;border-radius:16px;margin-bottom:1.3rem;border:1px solid var(--line);transition:transform .6s var(--ease)}
 .work-card:hover .work-shot{transform:scale(1.02)}
+
+/* Click-to-visit project cards */
+.visit-card{cursor:pointer}
+.visit-btn{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.2rem;background:var(--accent);color:#fff;
+  font-weight:800;border-radius:999px;padding:.8rem 1.4rem;box-shadow:0 14px 34px rgba(242,66,10,.35);
+  transition:transform .35s var(--ease),background .3s}
+.visit-btn span{transition:transform .35s var(--ease)}
+.visit-card:hover .visit-btn{background:#fff;color:var(--ink);transform:translateY(-3px) scale(1.03)}
+.visit-card:hover .visit-btn span{transform:translate(3px,-3px)}
+.visit-btn-dark{display:flex;width:fit-content}
+.work-card:hover .visit-btn-dark{background:var(--ink);color:#fff}
