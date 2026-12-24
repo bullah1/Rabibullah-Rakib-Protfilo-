@@ -735,13 +735,14 @@
   document.querySelectorAll("[data-gallery]").forEach(function (gal) {
     var main = gal.querySelector(".g-main"), cap = gal.querySelector(".g-cap"),
         thumbs = Array.prototype.slice.call(gal.querySelectorAll(".g-thumb")), idx = 0;
-    var labels = ["Dashboard","POS Counter","Inventory","Reports","Customers & Due","Cash Drawer"];
+    var labels = thumbs.map(function (t) { return t.dataset.label || (t.getAttribute("aria-label")||"").replace(/^Show | screen$/g, ""); });
+    var gname = gal.dataset.name || "Pet Care Vet POS";
     function show(i) {
       idx = (i + thumbs.length) % thumbs.length;
       main.style.opacity = "0";
       setTimeout(function () {
         main.src = thumbs[idx].querySelector("img").src;
-        main.alt = "Pet Care Vet POS " + labels[idx] + " screen with demo data";
+        main.alt = gname + " " + labels[idx] + " screen with demo data";
         cap.textContent = labels[idx] + " · Demo data · " + (idx + 1) + "/" + thumbs.length;
         main.style.opacity = "1";
       }, 160);
