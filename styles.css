@@ -475,3 +475,6 @@ a.work-card{display:block}
 .visit-card:hover .visit-btn span{transform:translate(3px,-3px)}
 .visit-btn-dark{display:flex;width:fit-content}
 .work-card:hover .visit-btn-dark{background:var(--ink);color:#fff}
+
+.tech-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.2rem 0 1rem}
+.tech-pills span{font-size:.74rem;font-weight:800;letter-spacing:.02em;border:1px solid var(--line);border-radius:999px;padding:.32rem .7rem;background:color-mix(in srgb,var(--accent) 7%,transparent)}
