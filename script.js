@@ -46,19 +46,6 @@
     counters.forEach(function (el) { cio.observe(el); });
   } else { counters.forEach(animateCounter); }
 
-  /* Rotating role text */
-  var roles = ["Business Developer", "Meta Ads Expert", "Shopify Developer", "E-commerce Growth Partner"];
-  var rotator = document.getElementById("roleRotator"), ri = 0;
-  if (rotator && !reduced) {
-    setInterval(function () {
-      ri = (ri + 1) % roles.length;
-      rotator.classList.remove("swap");
-      void rotator.offsetWidth;
-      rotator.textContent = roles[ri];
-      rotator.classList.add("swap");
-    }, 2600);
-  }
-
   /* Header, progress bar, back-to-top, timeline fill */
   var header = document.getElementById("header"),
       bar = document.getElementById("progressBar"),
@@ -77,6 +64,14 @@
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
+  /* Hide floating buttons while scrolling down, so they do not cover content */
+  var lastY = window.scrollY;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    document.body.classList.toggle("fabs-away", y > lastY && y > 300);
+    lastY = y;
+  }, { passive: true });
   onScroll();
   toTop.addEventListener("click", function () {
     window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
@@ -650,8 +645,6 @@
   if (!reduced && window.gsap && window.ScrollTrigger) {
     try {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.to(".blob-a", { y: 140, x: -60, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
-      gsap.to(".hero-visual", { y: -50, scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 } });
       document.querySelectorAll(".section-title").forEach(function (title) {
         gsap.fromTo(title, { x: -46 }, { x: 0, ease: "none",
           scrollTrigger: { trigger: title, start: "top 92%", end: "top 45%", scrub: 1 } });
@@ -748,8 +741,10 @@
       }, 160);
       thumbs.forEach(function (t, j) { t.classList.toggle("active", j === idx); });
     }
-    gal.querySelector(".g-prev").addEventListener("click", function () { show(idx - 1); });
-    gal.querySelector(".g-next").addEventListener("click", function () { show(idx + 1); });
+    if (!thumbs.length) return;
+    var prevBtn = gal.querySelector(".g-prev"), nextBtn = gal.querySelector(".g-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { show(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { show(idx + 1); });
     thumbs.forEach(function (t, j) { t.addEventListener("click", function () { show(j); }); });
     var startX = null;
     gal.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });

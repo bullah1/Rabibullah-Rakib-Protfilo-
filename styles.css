@@ -594,3 +594,32 @@ input,select,textarea{font-size:16px}
 .gallery .g-main{aspect-ratio:auto;height:auto;width:100%;object-fit:contain;background:transparent}
 .work-card .work-shot{aspect-ratio:auto;height:auto;background:transparent}
 .g-cap{bottom:64px}
+
+/* Design cleanup: calmer hero, compact work cards, unobtrusive floating buttons */
+.hero{min-height:0;padding-top:8rem;padding-bottom:4rem}
+.hero-visual::before,.hero-visual::after{display:none}
+.photo-card{animation:none}
+.role-line strong{color:var(--accent)}
+.hero-title .outline{color:var(--ink);-webkit-text-stroke:0}
+.work-card::after{display:none}
+.work-card{padding:1.3rem}
+.work-card h3{font-size:1.25rem;margin-right:0}
+.work-card .visit-btn{margin-top:0;align-self:flex-start}
+.work-card .g-thumbs{display:none}
+.work-card .g-cap{bottom:12px}
+.work-card .gallery{margin-bottom:1rem}
+.work-card .gallery .g-main{margin-bottom:0}
+.work-card .g-nav{top:50%;margin-top:-20px}
+.more summary{cursor:pointer;font-weight:800;padding:.7rem 0;min-height:44px}
+.more p{margin-top:.4rem}
+.lab-toggle>summary{color:#fff;font-size:1.15rem}
+.ai-fab,.a11y-fab{transition:transform .3s var(--ease),opacity .3s,background .3s}
+.fabs-away .ai-fab,.fabs-away .a11y-fab,.fabs-away .to-top{opacity:0;pointer-events:none}
+.fabs-away .ai-fab:focus-visible,.fabs-away .a11y-fab:focus-visible,.fabs-away .to-top:focus-visible{opacity:1}
+@media(max-width:720px){.hero{padding-top:6.5rem}.footer{padding-bottom:5rem}}
+.work-grid{align-items:stretch}
+:root[data-theme="dark"] .featured{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .featured p{color:var(--muted)}
+:root[data-theme="dark"] .ai-fab{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+:root[data-theme="dark"] .ai-fab:hover{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .g-nav{background:#111;color:#fff}
