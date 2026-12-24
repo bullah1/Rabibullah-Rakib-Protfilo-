@@ -232,7 +232,7 @@
         clearInterval(preTimer);
         setTimeout(function () { preloader.classList.add("done"); }, 80);
       }
-    }, reduced ? 10 : 28);
+    }, reduced ? 10 : 16);
   }
 
   /* Dark / light theme toggle (saved) */

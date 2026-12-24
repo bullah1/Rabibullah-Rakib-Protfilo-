@@ -635,3 +635,26 @@ html{scroll-behavior:auto}
  .hero{padding-top:6.5rem;min-height:auto}
  .project-modal-box{margin:.5rem auto;padding:.8rem}
 }
+
+/* Premium polish layer v1 */
+:root{--radius:20px}
+html{scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2rem)}
+section,.section{padding-block:clamp(4rem,9vw,7rem)}
+h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
+p{line-height:1.7}
+.btn,.visit-btn,.details-btn,.filter-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+.card,.work-card,.stat-card,.faq-item{box-shadow:0 10px 30px rgba(20,16,10,.06)}
+.work-card{transition:transform .35s ease,box-shadow .35s ease}
+.work-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(20,16,10,.12)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(242,66,10,.55);outline-offset:3px}
+::selection{background:#f2420a;color:#fff}
+.preloader{transition:opacity .35s ease,visibility .35s}
+@media(max-width:760px){
+ section,.section{padding-block:3.2rem}
+ .hero{gap:2rem}
+ .btn{width:100%}
+ .filter-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:.5rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
