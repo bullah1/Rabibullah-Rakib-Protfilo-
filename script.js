@@ -814,3 +814,25 @@
     });
   });
 })();
+
+/* Project category tabs: POS / E-commerce / Website */
+document.addEventListener('DOMContentLoaded',function(){
+  var first=document.querySelector('#work .work-card'); if(!first) return;
+  var grid=document.createElement('div'); grid.className='work-grid';
+  first.parentNode.insertBefore(grid,first);
+  document.querySelectorAll('#work .work-card').forEach(function(c){grid.appendChild(c);});
+  var tabs=document.createElement('div'); tabs.className='cat-tabs';
+  tabs.innerHTML='<button class="cat-tab active" data-cat="all">All Projects</button><button class="cat-tab" data-cat="ecommerce">🛒 E-commerce</button><button class="cat-tab" data-cat="pos">🧾 POS Systems</button><button class="cat-tab" data-cat="website">🌐 Websites</button>';
+  grid.parentNode.insertBefore(tabs,grid);
+  function catOf(card){var t=(card.querySelector('h3')||{}).textContent||'';
+    if(/Business & Meta|Shopify Setup|SEO Improvement|Sales Operations/.test(t)) return 'none';
+    if(/POS/i.test(t)) return 'pos';
+    if(/Pet Care Vet$|Dibedex|CamCorner|Drone Accessories|Biyebazar —|Isra Security|URO/i.test(t)) return 'ecommerce';
+    return 'website';}
+  var cards=[].slice.call(grid.querySelectorAll('.work-card'));
+  cards.forEach(function(c){c.dataset.pcat=catOf(c);});
+  tabs.addEventListener('click',function(e){var btn=e.target.closest('.cat-tab');if(!btn)return;
+    tabs.querySelectorAll('.cat-tab').forEach(function(b){b.classList.toggle('active',b===btn);});
+    cards.forEach(function(c){c.classList.toggle('cat-hide',btn.dataset.cat!=='all'&&c.dataset.pcat!==btn.dataset.cat);});
+  });
+})();
