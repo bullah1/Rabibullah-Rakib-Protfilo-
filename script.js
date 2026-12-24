@@ -225,14 +225,14 @@
   if (preloader) {
     var pct = 0;
     var preTimer = setInterval(function () {
-      pct = Math.min(pct + Math.random() * 16 + 6, 100);
+      pct = Math.min(pct + Math.random() * 26 + 14, 100);
       preBar.style.width = pct + "%";
       prePct.textContent = Math.floor(pct);
       if (pct >= 100) {
         clearInterval(preTimer);
-        setTimeout(function () { preloader.classList.add("done"); }, 220);
+        setTimeout(function () { preloader.classList.add("done"); }, 80);
       }
-    }, reduced ? 10 : 110);
+    }, reduced ? 10 : 55);
   }
 
   /* Dark / light theme toggle (saved) */

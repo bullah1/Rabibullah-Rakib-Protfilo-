@@ -498,3 +498,53 @@ a.work-card{display:block}
 @keyframes portrait-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 .hero-visual .badge{z-index:2}
 @media (prefers-reduced-motion:reduce){.photo-card,.hero-visual::after{animation:none}}
+
+/* ===== UI/UX fix pack (2026-12-24 audit) ===== */
+/* 1. Section heading outline line was invisible (transparent stroke) */
+.section-title{margin-bottom:2.2rem}
+.section-title em{color:var(--accent);-webkit-text-stroke:0}
+@supports (-webkit-text-stroke:2px #000){
+  .section-title em{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .section-dark .section-title em,.contact .section-title em{-webkit-text-stroke-color:#f5f1e8}
+  :root[data-theme="dark"] .section-title em{-webkit-text-stroke-color:#f5f1e8}
+}
+/* 2. No horizontal scroll from blobs/marquee/badges */
+html,body{overflow-x:clip}
+.marquee{transform:rotate(-1.2deg);width:100%}
+/* 3. Header matches page tone */
+.header.scrolled{background:color-mix(in srgb,var(--bg) 86%,transparent)}
+/* 4. Equal-height project screenshots */
+.work-shot{aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.work-card{display:flex;flex-direction:column}
+.work-card .visit-btn{margin-top:auto}
+.work-card small{margin-bottom:1rem}
+/* 5. Featured browser mock not cropped */
+.browser{transform:rotate(1.2deg)}
+.featured{overflow:hidden}
+/* 6. Tap targets + focus */
+.filter-btn{min-height:46px;padding:.65rem 1.25rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+/* 7. Floating buttons: smaller, never cover content badly */
+.ai-fab{bottom:5.6rem;padding:.8rem 1.15rem}
+.to-top{width:48px;height:48px}
+.a11y-fab{width:48px;height:48px}
+body{padding-bottom:0}
+@media (max-width:720px){
+  .section{padding:4.5rem 0}
+  .section-title{font-size:clamp(2.3rem,11vw,3.2rem);margin-bottom:1.6rem}
+  .hero{padding-top:6.5rem}
+  .hero-cta .btn,.hero-actions .btn{width:100%;justify-content:center}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  .hero-stats strong{font-size:1.55rem}
+  .hero-stats small{font-size:.74rem;line-height:1.35;display:block}
+  .ai-fab{right:.9rem;bottom:4.9rem;padding:.68rem .95rem;font-size:.9rem}
+  .to-top{right:.9rem;bottom:.9rem;width:44px;height:44px}
+  .a11y-fab{left:.9rem;bottom:.9rem;width:44px;height:44px}
+  .visit-btn{font-size:.92rem;padding:.75rem 1.1rem;max-width:100%}
+  .featured{padding:1.6rem;gap:1.6rem}
+  .badge-ads{left:0}.badge-shopify{right:0}
+  .contact-actions .btn,.quick-actions .btn{flex:1 1 100%;justify-content:center}
+  .filter-bar,.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
+  .filter-btn{flex:0 0 auto}
+}
