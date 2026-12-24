@@ -792,3 +792,9 @@ label{font-weight:700;font-size:.9rem}
 .tech-pill:hover{background:#f2420a;color:#fff;transform:translateY(-2px)}
 .tech-card h3{font-size:1.25rem}
 #tech .section-title{text-transform:uppercase}
+
+.tech-pill{display:inline-flex;align-items:center;gap:.45rem;background:#fff}
+.tech-pill img{width:18px;height:18px}
+
+.tech-dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.tech-pill{color:#2b2118;background:#fff7ec}
