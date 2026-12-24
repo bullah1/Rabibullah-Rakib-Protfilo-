@@ -658,3 +658,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .filter-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:.5rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Premium redesign layer v2 — bold, alive, not dry */
+body{background:#fff7ec}
+.hero{background:radial-gradient(900px 520px at 85% 10%,rgba(242,66,10,.20),transparent 60%),radial-gradient(760px 520px at 8% 90%,rgba(20,33,61,.16),transparent 60%),linear-gradient(180deg,#fff7ec,#ffeedd)}
+.hero-title{font-size:clamp(3.4rem,8.5vw,7.2rem);line-height:.95;font-weight:900}
+.eyebrow{display:inline-flex;padding:.45rem .9rem;border:1px solid rgba(242,66,10,.35);border-radius:99px;background:rgba(255,255,255,.65);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.btn{border-radius:99px;padding:.95rem 1.6rem;font-weight:800;box-shadow:0 14px 30px rgba(242,66,10,.25)}
+.btn:hover{transform:translateY(-2px)}
+.section-title{font-size:clamp(2.6rem,6vw,4.8rem);line-height:1;font-weight:900}
+.card{border-radius:26px;background:linear-gradient(160deg,#1b1b1b,#262019);border:1px solid rgba(255,255,255,.08)}
+.card:hover{transform:translateY(-6px);border-color:rgba(242,66,10,.6)}
+.card-num{color:#f2420a;font-weight:900;font-size:1.4rem}
+.work-card{border-radius:24px;background:#fff;border:1px solid #f0e2cf;overflow:hidden}
+.work-card .gallery .g-main,.work-card .work-shot{border-radius:16px;transition:transform .5s ease}
+.work-card:hover .g-main{transform:scale(1.03)}
+.details-btn{background:linear-gradient(90deg,#f2420a,#ff7a1a);box-shadow:0 10px 24px rgba(242,66,10,.30)}
+.marquee{background:linear-gradient(90deg,#14213d,#f2420a);font-weight:900;letter-spacing:.06em}
+.stat-card{border-radius:24px;background:#14213d;color:#fff}
+.faq-item{border-radius:20px;background:#fff}
+header,.site-header{backdrop-filter:blur(16px);background:rgba(255,247,236,.82)}
+footer{background:#111;color:#f5ead9}
+@media(max-width:640px){.hero-title{font-size:clamp(2.7rem,14vw,4rem)}.section-title{font-size:clamp(2.1rem,11vw,3rem)}}
+
+/* No preloader — instant premium first paint */
+.preloader,#preloader{display:none!important}
