@@ -836,3 +836,18 @@ document.addEventListener('DOMContentLoaded',function(){
     cards.forEach(function(c){c.classList.toggle('cat-hide',btn.dataset.cat!=='all'&&c.dataset.pcat!==btn.dataset.cat);});
   });
 })();
+
+document.addEventListener('DOMContentLoaded',function(){
+ var demos={
+  react:{code:"function Shop(){\n  const [cart,setCart]=useState([]);\n  return <button onClick={()=>setCart([...cart,'Cat Food'])}>\n    Add to cart ({cart.length})</button>;\n}",out:"▶ Live idea: button click korle cart count bare — React state diye fast UI."},
+  flutter:{code:"class UROApp extends StatelessWidget {\n  Widget build(context) => MaterialApp(\n    home: Scaffold(body: Text('URO — Fast Delivery')));\n}",out:"📱 Ek code-e Android + iOS app — URO delivery app evabei hobe."},
+  shopify:{code:"{% for product in collection.products %}\n  {{ product.title }} — {{ product.price | money }}\n{% endfor %}",out:"🛒 Store-e product, price, COD checkout — Pet Care Vet evabei chole."},
+  meta:{code:"Campaign: Sales\nAudience: Faridpur, Cat Owners\nBudget: 500 BDT/day → Orders",out:"🎯 Thik audience-e ad gele visitor theke order ashe."},
+  python:{code:"sales = [1200, 850, 2100]\nprint('Total:', sum(sales))\n# Total: 4150",out:"🐍 Python diye sales report, ROI hisab auto hoy."}
+ };
+ var code=document.getElementById('labCode'),out=document.getElementById('labOut');if(!code)return;
+ function show(k){code.textContent=demos[k].code;out.textContent=demos[k].out;}
+ show('react');
+ document.querySelectorAll('.lab-tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.lab-tab').forEach(function(x){x.classList.toggle('active',x===b);});show(b.dataset.lab);});});
+});
