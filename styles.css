@@ -716,3 +716,10 @@ label{font-weight:700;font-size:.9rem}
 .filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tech-pills span,.pill{border-radius:99px;padding:.35rem .75rem;background:#fff1e2;border:1px solid var(--line2);font-size:.8rem;font-weight:600}
 @media(max-width:640px){body{font-size:15px}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}}
+
+/* Popup repair */
+.project-modal{z-index:9999}
+.project-modal-box{max-height:92vh;overflow-y:auto}
+.project-modal .g-cap{position:static;display:inline-block;margin:.5rem 0}
+.project-modal .gallery{position:relative}
+.project-modal .g-nav{z-index:3}
