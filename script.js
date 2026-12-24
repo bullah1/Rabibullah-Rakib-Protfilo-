@@ -730,4 +730,34 @@
     });
   });
 
+
+  /* Project screenshot gallery */
+  document.querySelectorAll("[data-gallery]").forEach(function (gal) {
+    var main = gal.querySelector(".g-main"), cap = gal.querySelector(".g-cap"),
+        thumbs = Array.prototype.slice.call(gal.querySelectorAll(".g-thumb")), idx = 0;
+    var labels = ["Dashboard","POS Counter","Inventory","Reports","Customers & Due","Cash Drawer"];
+    function show(i) {
+      idx = (i + thumbs.length) % thumbs.length;
+      main.style.opacity = "0";
+      setTimeout(function () {
+        main.src = thumbs[idx].querySelector("img").src;
+        main.alt = "Pet Care Vet POS " + labels[idx] + " screen with demo data";
+        cap.textContent = labels[idx] + " · Demo data · " + (idx + 1) + "/" + thumbs.length;
+        main.style.opacity = "1";
+      }, 160);
+      thumbs.forEach(function (t, j) { t.classList.toggle("active", j === idx); });
+    }
+    gal.querySelector(".g-prev").addEventListener("click", function () { show(idx - 1); });
+    gal.querySelector(".g-next").addEventListener("click", function () { show(idx + 1); });
+    thumbs.forEach(function (t, j) { t.addEventListener("click", function () { show(j); }); });
+    var startX = null;
+    gal.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    gal.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 42) show(idx + (dx < 0 ? 1 : -1));
+      startX = null;
+    }, { passive: true });
+  });
+
 })();

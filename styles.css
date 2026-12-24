@@ -548,3 +548,19 @@ body{padding-bottom:0}
   .filter-bar,.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:none}
   .filter-btn{flex:0 0 auto}
 }
+
+/* Project gallery */
+.gallery{position:relative;margin-bottom:1.3rem}
+.gallery .g-main{margin-bottom:.6rem;transition:opacity .35s var(--ease)}
+.g-nav{position:absolute;top:38%;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,253,248,.94);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;z-index:2;
+  box-shadow:0 10px 24px rgba(20,33,61,.22);transition:transform .3s var(--ease),background .3s}
+.g-nav:hover{background:var(--accent);color:#fff;transform:scale(1.1)}
+.g-prev{left:10px}.g-next{right:10px}
+.g-cap{position:absolute;left:12px;bottom:74px;background:rgba(17,17,17,.82);color:#fff;font-size:.78rem;
+  font-weight:700;border-radius:999px;padding:.35rem .8rem;z-index:2}
+.g-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem}
+.g-thumb{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:none;opacity:.65;transition:.3s}
+.g-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+.g-thumb:hover{opacity:1;transform:translateY(-2px)}
+.g-thumb.active{border-color:var(--accent);opacity:1}
