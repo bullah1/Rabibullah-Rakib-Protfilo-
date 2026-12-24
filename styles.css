@@ -584,3 +584,8 @@ input,select,textarea{font-size:16px}
   .g-nav{width:38px;height:38px;top:34%}
   .tech-pills span{font-size:.7rem}
 }
+
+/* Gallery: show full screenshot, never crop */
+.gallery .g-main{aspect-ratio:16/10;object-fit:contain;object-position:center;background:#14100d}
+.g-thumb img{object-fit:contain;object-position:center;background:#14100d}
+.work-card .work-shot{object-fit:contain;background:#14100d}
