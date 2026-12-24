@@ -564,3 +564,23 @@ body{padding-bottom:0}
 .g-thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
 .g-thumb:hover{opacity:1;transform:translateY(-2px)}
 .g-thumb.active{border-color:var(--accent);opacity:1}
+
+/* ===== UI/UX polish round 2 ===== */
+section[id]{scroll-margin-top:84px}
+.cards .card{cursor:pointer}
+.cards .card:hover .card-arrow{background:var(--accent);color:#fff;transform:rotate(45deg)}
+.card-arrow{transition:.35s var(--ease)}
+.work-grid{align-items:start}
+.footer{padding-bottom:6.5rem}
+.faq-item button{width:100%;text-align:left;min-height:56px}
+input,select,textarea{font-size:16px}
+.role-line,.hero-role{min-height:1.6em}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 35%,transparent);border-radius:99px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+@media (max-width:720px){
+  .footer{padding-bottom:8rem}
+  .g-cap{bottom:64px}
+  .g-nav{width:38px;height:38px;top:34%}
+  .tech-pills span{font-size:.7rem}
+}

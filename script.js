@@ -760,4 +760,26 @@
     }, { passive: true });
   });
 
+
+  /* Service card -> contact with service preselected */
+  document.querySelectorAll(".cards .card").forEach(function (card) {
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "link");
+    var title = (card.querySelector("h3") || {}).textContent || "";
+    card.setAttribute("aria-label", title + " — start a project");
+    function go() {
+      var sel = document.querySelector('#contactForm select[name="service"]');
+      var plan = document.getElementById("planService");
+      [sel, plan].forEach(function (el) {
+        if (!el) return;
+        Array.prototype.forEach.call(el.options, function (o) {
+          if (title.toLowerCase().indexOf(o.textContent.split(" ")[0].toLowerCase()) > -1) el.value = o.value || o.textContent;
+        });
+      });
+      document.getElementById("contact").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    }
+    card.addEventListener("click", go);
+    card.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+
 })();
