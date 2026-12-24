@@ -594,3 +594,7 @@ input,select,textarea{font-size:16px}
 .gallery .g-main{aspect-ratio:auto;height:auto;width:100%;object-fit:contain;background:transparent}
 .work-card .work-shot{aspect-ratio:auto;height:auto;background:transparent}
 .g-cap{bottom:64px}
+
+/* Performance: skip off-screen section rendering */
+section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
+img{content-visibility:auto}

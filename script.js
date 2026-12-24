@@ -232,7 +232,7 @@
         clearInterval(preTimer);
         setTimeout(function () { preloader.classList.add("done"); }, 80);
       }
-    }, reduced ? 10 : 55);
+    }, reduced ? 10 : 28);
   }
 
   /* Dark / light theme toggle (saved) */
@@ -258,7 +258,7 @@
     var ctx = canvas.getContext("2d"), pts = [], mouse = { x: -999, y: -999 }, running = true;
     function sizeCanvas() {
       canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight;
-      var count = Math.min(90, Math.floor(canvas.width / 16));
+      var count = Math.min(38, Math.floor(canvas.width / 34));
       pts = Array.from({ length: count }, function () {
         return { x: Math.random() * canvas.width, y: Math.random() * canvas.height,
                  vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45,
