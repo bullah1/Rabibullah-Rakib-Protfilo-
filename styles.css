@@ -783,3 +783,12 @@ label{font-weight:700;font-size:.9rem}
 .tech-card p{color:#6b6255;line-height:1.65}
 @media(max-width:900px){.tech-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.tech-grid{grid-template-columns:1fr}}
+
+/* Organized portfolio + technology UI */
+.section{padding:clamp(3.5rem,7vw,6rem) 0}
+.filter-bar{display:none!important}
+.tech-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem}
+.tech-pill{background:#fff3e8;border:1px solid #ffd9bd;color:#8a3a12;font-weight:700;font-size:.85rem;padding:.45rem .8rem;border-radius:99px;transition:.25s}
+.tech-pill:hover{background:#f2420a;color:#fff;transform:translateY(-2px)}
+.tech-card h3{font-size:1.25rem}
+#tech .section-title{text-transform:uppercase}
