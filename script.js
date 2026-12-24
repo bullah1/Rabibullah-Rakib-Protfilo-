@@ -742,8 +742,8 @@
       main.style.opacity = "0";
       setTimeout(function () {
         main.src = thumbs[idx].querySelector("img").src;
-        main.alt = gname + " " + labels[idx] + " screen with demo data";
-        cap.textContent = labels[idx] + " · Demo data · " + (idx + 1) + "/" + thumbs.length;
+        main.alt = gname + " " + labels[idx] + " screen" + (gname.indexOf("POS") > -1 ? " with demo data" : "");
+        cap.textContent = labels[idx] + (gname.indexOf("POS") > -1 ? " · Demo data" : "") + " · " + (idx + 1) + "/" + thumbs.length;
         main.style.opacity = "1";
       }, 160);
       thumbs.forEach(function (t, j) { t.classList.toggle("active", j === idx); });
