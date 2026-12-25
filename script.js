@@ -835,7 +835,7 @@ document.addEventListener('DOMContentLoaded',function(){
     tabs.querySelectorAll('.cat-tab').forEach(function(b){b.classList.toggle('active',b===btn);});
     cards.forEach(function(c){c.classList.toggle('cat-hide',btn.dataset.cat!=='all'&&c.dataset.pcat!==btn.dataset.cat);});
   });
-})();
+});
 
 document.addEventListener('DOMContentLoaded',function(){
  var stage=document.getElementById('labStage');if(!stage)return;var timer=null;
