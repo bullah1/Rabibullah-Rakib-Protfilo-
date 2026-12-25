@@ -16,7 +16,7 @@
 */
 window.RAKIB_CONFIG = {
   // WhatsApp number with country code, digits only (e.g. "8801XXXXXXXXX")
-  whatsapp: "",
+  whatsapp: "8801870849615",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
