@@ -843,3 +843,6 @@ body{background:#eef2f7!important;color:#0f2233}
 .work-card,.tech-card,.card{border-radius:18px;border:1px solid #dbe4ee;box-shadow:0 10px 30px rgba(15,34,51,.06)}
 .btn,.visit-btn,.details-btn{background:#ff5a1f!important;color:#0f2233!important;border-radius:12px;font-weight:800}
 .cat-tab.active{background:#0f2233;border-color:#0f2233}
+
+.hero-title{font-size:clamp(2.6rem,6vw,4.6rem)!important;color:#0f2233;line-height:1.05;text-transform:none}
+.hero-title em{color:#d63c06;font-style:normal}
