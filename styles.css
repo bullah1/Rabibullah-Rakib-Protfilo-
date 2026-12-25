@@ -830,3 +830,16 @@ label{font-weight:700;font-size:.9rem}
 .tech-card{min-height:0}
 .tech-grid{align-items:start}
 .hero{padding-top:7.5rem}
+
+/* Clean premium redesign (reference screenshots) */
+body{background:#eef2f7!important;color:#0f2233}
+.section{background:transparent}
+#about,#tech,#work{background:#fff}
+#services{background:#0f2233}
+.hero{background:#eef2f7!important}
+.section-title{color:#0f2233;text-transform:none!important;letter-spacing:-.02em}
+.section-title em{color:#d63c06;font-style:normal}
+.eyebrow{color:#d63c06}
+.work-card,.tech-card,.card{border-radius:18px;border:1px solid #dbe4ee;box-shadow:0 10px 30px rgba(15,34,51,.06)}
+.btn,.visit-btn,.details-btn{background:#ff5a1f!important;color:#0f2233!important;border-radius:12px;font-weight:800}
+.cat-tab.active{background:#0f2233;border-color:#0f2233}
