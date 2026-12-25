@@ -144,3 +144,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:900px){.hero-split{grid-template-columns:1fr}.slides{min-height:260px}}
 @media(max-width:640px){.code pre{font-size:12.5px;padding:16px}.hero .cta .btn{flex:1 1 140px}}
 @media(prefers-reduced-motion:reduce){.code pre>span{opacity:1;animation:none}.cur{display:none}.slides figure{animation:none}.slides figure:first-child{opacity:1}}
+
+/* Section labels and scroll reveal */
+.kicker{font:400 13px "JetBrains Mono",monospace;color:#d63c06;margin-bottom:12px}
+.js .reveal-on{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal-on.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .reveal-on{opacity:1;transform:none;transition:none}}

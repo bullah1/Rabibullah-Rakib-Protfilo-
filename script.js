@@ -102,5 +102,14 @@
     }).catch(function () { mailtoFallback(d); });
   });
 
+  /* Scroll reveal (progressive: only hides content when JS runs) */
+  document.documentElement.classList.add("js");
+  var revealEls = document.querySelectorAll("section h2, .project, .services li, .why > div, .steps li, .exp li, #contactForm");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+    revealEls.forEach(function (el) { if (el.closest("details")) return; el.classList.add("reveal-on"); io.observe(el); });
+  }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
