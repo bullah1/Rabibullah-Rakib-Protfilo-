@@ -15,6 +15,8 @@
   (contact form opens the visitor's email app).
 */
 window.RAKIB_CONFIG = {
+  // WhatsApp number with country code, digits only (e.g. "8801XXXXXXXXX")
+  whatsapp: "",
   supabaseUrl: "",
   supabaseAnonKey: ""
 };
