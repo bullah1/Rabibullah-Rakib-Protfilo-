@@ -838,16 +838,17 @@ document.addEventListener('DOMContentLoaded',function(){
 })();
 
 document.addEventListener('DOMContentLoaded',function(){
- var demos={
-  react:{code:"function Shop(){\n  const [cart,setCart]=useState([]);\n  return <button onClick={()=>setCart([...cart,'Cat Food'])}>\n    Add to cart ({cart.length})</button>;\n}",out:"▶ Live idea: button click korle cart count bare — React state diye fast UI."},
-  flutter:{code:"class UROApp extends StatelessWidget {\n  Widget build(context) => MaterialApp(\n    home: Scaffold(body: Text('URO — Fast Delivery')));\n}",out:"📱 Ek code-e Android + iOS app — URO delivery app evabei hobe."},
-  shopify:{code:"{% for product in collection.products %}\n  {{ product.title }} — {{ product.price | money }}\n{% endfor %}",out:"🛒 Store-e product, price, COD checkout — Pet Care Vet evabei chole."},
-  meta:{code:"Campaign: Sales\nAudience: Faridpur, Cat Owners\nBudget: 500 BDT/day → Orders",out:"🎯 Thik audience-e ad gele visitor theke order ashe."},
-  python:{code:"sales = [1200, 850, 2100]\nprint('Total:', sum(sales))\n# Total: 4150",out:"🐍 Python diye sales report, ROI hisab auto hoy."}
- };
- var code=document.getElementById('labCode'),out=document.getElementById('labOut');if(!code)return;
- function show(k){code.textContent=demos[k].code;out.textContent=demos[k].out;}
- show('react');
- document.querySelectorAll('.lab-tab').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('.lab-tab').forEach(function(x){x.classList.toggle('active',x===b);});show(b.dataset.lab);});});
+ var stage=document.getElementById('labStage');if(!stage)return;var timer=null;
+ function react(){var code="function Shop(){\n  const [cart,setCart]=useState([]);\n  // Add to cart click\n  return <Cart count={cart.length}/>;\n}\n\n// ✓ UI updated instantly";var i=0;
+  stage.innerHTML='<pre id="tp"></pre>';var el=document.getElementById('tp');
+  timer=setInterval(function(){i++;el.innerHTML=code.slice(0,i).replace(/</g,'&lt;')+'<span class="cursor"></span>';if(i>=code.length)clearInterval(timer);},28);}
+ function shopify(){stage.innerHTML=['🖼️ Hero Banner — PET FOOD AT YOUR DOOR','🛍️ Product Grid — Cat Food, Litter, Medicine','💳 COD Checkout — Cash on Delivery','⭐ Reviews — Happy Customers'].map(function(t,i){return '<div class="dd-block" style="animation-delay:'+(i*0.55)+'s">↕ Drag & Drop<br>'+t+'</div>';}).join('')+'<p style="color:#94a3b8">Drag kore sajalei store ready — code charai UI.</p>';}
+ function pos(){stage.innerHTML='<div class="dash-num">৳<span id="dn">0</span> <small style="font-size:1rem;color:#3ECF8E">▲ Today Sales</small></div><div class="dash-bars">'+[35,55,42,70,58,88,100].map(function(v,i){return '<div class="dash-bar" style="height:'+v+'%;animation-delay:'+(i*0.12)+'s"></div>';}).join('')+'</div><p style="color:#94a3b8">POS dashboard — sales, stock, due live update hocche.</p>';
+  var n=0,el=document.getElementById('dn');timer=setInterval(function(){n+=137;if(n>=12450){n=12450;clearInterval(timer);}el.textContent=n.toLocaleString();},30);}
+ function meta(){stage.innerHTML='<p style="color:#fff;font-weight:900">🎯 Meta Pixel — Purchase Event</p>'+['🛒 Order #1051 — Cat Food ৳850','🛒 Order #1052 — Cat Litter ৳450','🛒 Order #1053 — Medicine ৳1,200','✅ ROAS 4.2x — Ads theke order asche'].map(function(t,i){return '<div class="order-pop" style="animation-delay:'+(i*0.6)+'s">'+t+'</div>';}).join('');}
+ function flutter(){stage.innerHTML='<div class="phone"><div class="phone-screen"><b>URO</b><h3>Fast Delivery<br>Faridpur</h3><p>🍔 Food<br>💊 Medicine<br>🛒 Grocery<br>📦 Parcel</p><button style="background:#f2420a;color:#fff;border:0;padding:.7rem 1rem;border-radius:99px;font-weight:800">Order Now</button></div></div><p style="color:#94a3b8;text-align:center">Flutter — ek code, Android + iOS.</p>';}
+ var fns={react:react,shopify:shopify,pos:pos,meta:meta,flutter:flutter};
+ react();
+ document.querySelectorAll('.lab-tab').forEach(function(b){b.addEventListener('click',function(){clearInterval(timer);
+  document.querySelectorAll('.lab-tab').forEach(function(x){x.classList.toggle('active',x===b);});fns[b.dataset.lab]();});});
 });
