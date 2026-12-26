@@ -70,7 +70,9 @@ button.shot{cursor:zoom-in}
 .dark p{color:#c3cde0}
 .sub{margin:56px 0 20px;font-size:1.5rem}
 .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
-.steps li{counter-increment:s;background:#192c48;border-radius:12px;padding:20px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.steps li h3,.steps li p{color:var(--ink)}
+.steps li p{color:var(--muted)}
 .steps li::before{content:counter(s);display:block;font:800 1.6rem "Inter Tight",sans-serif;color:var(--accent);margin-bottom:8px}
 .split{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
 .split p+p{margin-top:14px}
@@ -146,7 +148,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.code pre>span{opacity:1;animation:none}.cur{display:none}.slides figure{animation:none}.slides figure:first-child{opacity:1}}
 
 /* Section labels and scroll reveal */
-.kicker{font:400 13px "JetBrains Mono",monospace;color:#d63c06;margin-bottom:12px}
+.kicker{font:400 13px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:12px}
 .js .reveal-on{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal-on.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .reveal-on{opacity:1;transform:none;transition:none}}
