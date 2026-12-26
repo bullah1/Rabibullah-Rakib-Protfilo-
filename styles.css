@@ -175,3 +175,9 @@ section{padding:88px 0}
 .services .link{align-self:flex-start}
 @media(max-width:900px){.services{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){section{padding:56px 0}.services{grid-template-columns:1fr}.wrap{padding:0 var(--gutter)}}
+/* Tech and FAQ: heading in the left column, content in the right */
+#tech .split,#faq .split{grid-template-columns:1fr 1.5fr}
+#tech .split>.kicker,#faq .split>.kicker{grid-column:1;grid-row:1;margin:0}
+#tech .split>h2,#faq .split>h2{grid-column:1;grid-row:2;margin-top:0}
+#tech .split>:not(.kicker):not(h2),#faq .split>:not(.kicker):not(h2){grid-column:2;grid-row:1 / span 2}
+@media(max-width:900px){#tech .split>*,#faq .split>*{grid-column:1 !important;grid-row:auto !important}}
