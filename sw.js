@@ -1,5 +1,5 @@
 /* Offline support for the Rabibullah Rakib portfolio (PWA) */
-var CACHE = "rakib-portfolio-v8";
+var CACHE = "rakib-portfolio-v9";
 var ASSETS = ["./", "index.html", "styles.css", "script.js", "config.js", "projects.js", "manifest.webmanifest", "icon.svg", "images/portrait.jpg"];
 
 self.addEventListener("install", function (event) {
